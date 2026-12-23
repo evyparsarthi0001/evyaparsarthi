@@ -117,7 +117,7 @@ export function FloatingWidgets() {
             initial={{ opacity: 0, x: -30 }}
             animate={{ opacity: 1, x: 0 }}
             exit={{ opacity: 0, x: -30 }}
-            className="fixed bottom-24 left-4 z-40 hidden w-72 rounded-2xl bg-white p-5 shadow-[0_24px_60px_-16px_rgba(10,38,71,0.45)] ring-1 ring-line lg:block"
+            className="fixed bottom-5 left-4 z-40 hidden w-72 rounded-2xl bg-white p-5 shadow-[0_24px_60px_-16px_rgba(10,38,71,0.45)] ring-1 ring-line lg:block"
           >
             <button onClick={closeOffer} aria-label="Close offer" className="absolute right-3 top-3 rounded-full p-1 text-muted hover:bg-paper"><X className="h-4 w-4" /></button>
             <p className="flex items-center gap-1.5 text-[11px] font-extrabold tracking-wider text-brand uppercase"><Rocket className="h-3.5 w-3.5" /> Launch support</p>
@@ -138,17 +138,7 @@ export function FloatingWidgets() {
         )}
       </AnimatePresence>
 
-      {/* WhatsApp buttons: left = training, right = guidance */}
-      <a
-        href={waLink("Hi, I want free seller training.")}
-        target="_blank"
-        rel="noopener"
-        aria-label="WhatsApp: free seller training"
-        className="fixed bottom-5 left-4 z-40 flex items-center gap-2 rounded-full bg-whatsapp py-3 pr-4 pl-3 text-white shadow-[0_10px_30px_-6px_rgba(37,211,102,0.7)] transition hover:scale-105"
-      >
-        <WhatsAppIcon className="h-6 w-6" />
-        <span className="hidden text-sm font-bold sm:inline">Free seller training</span>
-      </a>
+      {/* WhatsApp button */}
       <a
         href={waLink("Hi, I need free guidance and help.")}
         target="_blank"

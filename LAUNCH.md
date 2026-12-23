@@ -6,7 +6,7 @@ Last reviewed after the contact details, founders, refund policy and learning hu
 ## 1. Business details
 
 - [x] WhatsApp and phone: +91 89869 43353
-- [x] Email: evyparsarthi@gmail.com (temporary, see section 6)
+- [x] Email: evyaparsarthi@gmail.com (temporary, see section 6)
 - [x] Hours, address and business name (EVYAPAR SARTHI)
 - [x] Instagram and Facebook links
 - [x] Founders: Shane Waris and Mohit Raj only (About page, nothing on the home page)

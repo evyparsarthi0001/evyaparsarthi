@@ -50,7 +50,7 @@ const orgJsonLd = {
   areaServed: { "@type": "Country", name: "India" },
   priceRange: "₹500 - ₹9,500",
   telephone: "+918986943353",
-  email: "evyparsarthi@gmail.com",
+  email: "evyaparsarthi@gmail.com",
   address: { "@type": "PostalAddress", streetAddress: "4th Floor, J&Sons Residence, Bargain Road, near Ganga Hospital, Bargain Village", addressLocality: "Ranchi", addressRegion: "Jharkhand", postalCode: "834009", addressCountry: "IN" },
   sameAs: [site.social.instagram, site.social.facebook],
 };

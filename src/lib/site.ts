@@ -11,7 +11,7 @@ export const site = {
   whatsapp: "918986943353",
   phoneDisplay: "+91 89869 43353",
   phoneHref: "tel:+918986943353",
-  email: "evyparsarthi@gmail.com", // temporary: switch to a domain email once the domain is bought
+  email: "evyaparsarthi@gmail.com", // temporary: switch to a domain email once the domain is bought
   hours: "Mon–Sat, 10 AM – 5 PM IST",
   address: "4th Floor, J&Sons Residence, Bargain Road, near Ganga Hospital, Bargain Village, Ranchi, Jharkhand 834009",
   legalName: "EVYAPAR SARTHI",

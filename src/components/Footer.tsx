@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArrowUp, ChevronRight, Mail, Phone } from "lucide-react";
+import { ArrowUp, ChevronRight, Mail, MapPin, Phone } from "lucide-react";
 import { marketplaces, site, waLink } from "@/lib/site";
 import { MarketLogo } from "./MarketLogo";
 import { Logo, WhatsAppIcon } from "./ui";
@@ -94,6 +94,10 @@ export function Footer() {
               <span className="grid h-9 w-9 shrink-0 place-items-center rounded-xl bg-orange-100 text-orange-700"><Mail className="h-4 w-4" /></span>
               <a href={`mailto:${site.email}`} className="min-w-0 break-words text-[13px] hover:text-brand">{site.email}</a>
             </li>
+            <li className="flex items-start gap-3">
+              <span className="grid h-9 w-9 shrink-0 place-items-center rounded-xl bg-emerald-100 text-emerald-700"><MapPin className="h-4 w-4" /></span>
+              <address className="min-w-0 text-[13px] leading-relaxed font-normal not-italic">{site.legalName}, {site.address}</address>
+            </li>
           </ul>
           <a href={waLink()} target="_blank" rel="noopener" className="btn btn-wa mt-5 w-full text-sm"><WhatsAppIcon /> WhatsApp us</a>
         </div>
@@ -114,7 +118,6 @@ export function Footer() {
           <p className="mt-4">
             Amazon, Flipkart, Myntra and Meesho are trademarks of their respective owners. {site.name} is an independent service provider and is not affiliated with or endorsed by these marketplaces.
           </p>
-          <p className="mt-2 text-[11px]">{site.legalName} · {site.address}</p>
         </div>
       </div>
     </footer>

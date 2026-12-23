@@ -245,7 +245,7 @@ export const pricing = {
       "Free account audit and call, then account setup and launch",
       "Listing and cataloguing for up to 150 SKUs",
       "Basic marketplace support",
-      "A basic account manager for up to 3 months",
+      "A basic account manager for up to 1 month",
     ],
   },
   package: {
@@ -283,7 +283,7 @@ export const faqs = [
   },
   {
     q: "How much does account management cost?",
-    a: "Account setup, listing up to 150 SKUs, basic support and a basic account manager for up to 3 months are free. The Growth package adds ad optimisation and a monthly report: ₹2,999 for 1 month, ₹5,499 for 2 months or ₹7,499 for 3 months. An Amazon Brand Store with A+ content for up to 200 SKUs is ₹5,000, one time.",
+    a: "Account setup, listing up to 150 SKUs, basic support and a basic account manager for up to 1 month are free. The Growth package adds ad optimisation and a monthly report: ₹2,999 for 1 month, ₹5,499 for 2 months or ₹7,499 for 3 months. An Amazon Brand Store with A+ content for up to 200 SKUs is ₹5,000, one time.",
   },
   {
     q: "Which marketplaces do you manage?",

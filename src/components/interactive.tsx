@@ -1,5 +1,6 @@
 "use client";
 
+import { MarketLogo } from "@/components/MarketLogo";
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { AnimatePresence, motion } from "framer-motion";
@@ -234,7 +235,7 @@ export function Testimonials() {
             </div>
             <blockquote className="mt-4 flex-1 text-[15px] leading-relaxed text-ink">“{t.quote}”</blockquote>
             <figcaption className="mt-6 flex items-center gap-3 border-t border-line pt-4">
-              <span className="grid h-11 w-11 place-items-center rounded-full bg-brand-soft font-bold text-brand">{t.platform[0]}</span>
+              <MarketLogo name={t.platform} size="sm" />
               <span>
                 <span className="block font-bold text-navy">{t.name}</span>
                 <span className="block text-sm text-muted">{t.role}</span>
@@ -254,6 +255,15 @@ export function Testimonials() {
 /* ---------- Registration services grid with filters ---------- */
 const cats = ["All services", "GST and tax", "Registration", "Licences and IP", "Loan reports"] as const;
 
+/* one colour per category, used on the filter pills and cards */
+const catStyle = {
+  "All services": { on: "bg-navy text-white", dot: "bg-accent", bar: "", chip: "", price: "", btn: "" },
+  "GST and tax": { on: "bg-blue-100 text-blue-900", dot: "bg-blue-400", bar: "from-blue-300 to-sky-200", chip: "bg-blue-50 text-blue-700", price: "text-blue-900", btn: "bg-blue-50 text-blue-800 hover:bg-blue-100" },
+  "Registration": { on: "bg-emerald-100 text-emerald-900", dot: "bg-emerald-400", bar: "from-emerald-300 to-teal-200", chip: "bg-emerald-50 text-emerald-700", price: "text-emerald-900", btn: "bg-emerald-50 text-emerald-800 hover:bg-emerald-100" },
+  "Licences and IP": { on: "bg-violet-100 text-violet-900", dot: "bg-violet-400", bar: "from-violet-300 to-fuchsia-200", chip: "bg-violet-50 text-violet-700", price: "text-violet-900", btn: "bg-violet-50 text-violet-800 hover:bg-violet-100" },
+  "Loan reports": { on: "bg-orange-100 text-orange-900", dot: "bg-orange-400", bar: "from-orange-300 to-amber-200", chip: "bg-orange-50 text-orange-700", price: "text-orange-900", btn: "bg-orange-50 text-orange-800 hover:bg-orange-100" },
+} as const;
+
 export function RegistrationGrid({ items = registrationServices }: { items?: RegService[] }) {
   const [cat, setCat] = useState<(typeof cats)[number]>("All services");
   const list = cat === "All services" ? items : items.filter((s) => s.category === cat);
@@ -266,8 +276,9 @@ export function RegistrationGrid({ items = registrationServices }: { items?: Reg
             role="tab"
             aria-selected={cat === c}
             onClick={() => setCat(c)}
-            className={`rounded-full px-4 py-2 text-sm font-bold transition ${cat === c ? "bg-navy text-white" : "border border-line bg-white text-ink hover:border-brand hover:text-brand"}`}
+            className={`inline-flex items-center gap-2 rounded-full px-4 py-2 text-sm font-bold transition ${cat === c ? catStyle[c].on : "border border-line bg-white text-ink hover:border-brand hover:text-brand"}`}
           >
+            <span className={`h-2 w-2 rounded-full ${cat === c ? catStyle[c].dot : catStyle[c].dot}`} />
             {c}
           </button>
         ))}
@@ -282,20 +293,21 @@ export function RegistrationGrid({ items = registrationServices }: { items?: Reg
               animate={{ opacity: 1, scale: 1 }}
               exit={{ opacity: 0, scale: 0.96 }}
               transition={{ duration: 0.25 }}
-              className="card card-hover relative flex flex-col p-6"
+              className="card card-hover relative flex flex-col overflow-hidden p-6"
             >
+              <span aria-hidden className={`absolute inset-x-0 top-0 h-1 bg-gradient-to-r ${catStyle[s.category].bar}`} />
               {s.popular && <span className="absolute right-5 top-5 rounded-full bg-accent-soft px-2.5 py-1 text-xs font-bold text-accent-dark">Popular</span>}
-              <span className="text-xs font-bold tracking-wider text-brand uppercase">{s.category}</span>
+              <span className={`self-start rounded-full px-2.5 py-1 text-xs font-bold tracking-wider uppercase ${catStyle[s.category].chip}`}>{s.category}</span>
               <h3 className="mt-2 pr-16 text-lg font-extrabold text-navy">{s.name}</h3>
               <p className="mt-2 flex-1 text-sm leading-relaxed text-muted">{s.text}</p>
               <div className="mt-5 flex items-end justify-between border-t border-line pt-4">
                 <div>
                   <span className="block text-xs text-muted">Our fee</span>
-                  <span className="text-2xl font-extrabold text-navy">{s.price}</span>
+                  <span className={`text-2xl font-extrabold ${catStyle[s.category].price}`}>{s.price}</span>
                 </div>
                 {s.time && <span className="rounded-full bg-paper px-3 py-1 text-xs font-bold text-muted">{s.time}</span>}
               </div>
-              <a href={waLink(`Hi, I want ${s.name} (${s.price}). Please share the document list.`)} target="_blank" rel="noopener" className="btn btn-outline mt-4 w-full text-sm">Enquire now</a>
+              <a href={waLink(`Hi, I want ${s.name} (${s.price}). Please share the document list.`)} target="_blank" rel="noopener" className={`btn mt-4 w-full text-sm ${catStyle[s.category].btn}`}>Enquire now</a>
             </motion.article>
           ))}
         </AnimatePresence>

@@ -11,10 +11,10 @@ export const metadata: Metadata = {
 };
 
 const highlights = [
-  { icon: IndianRupee, value: "16", label: "Registrations and filings" },
-  { icon: Clock, value: "1–2 days", label: "For most filings" },
-  { icon: CheckCircle2, value: "₹0", label: "Hidden charges" },
-  { icon: Laptop, value: "100%", label: "Online, on WhatsApp" },
+  { tone: "bg-blue-50 text-blue-600", icon: IndianRupee, value: "16", label: "Registrations and filings" },
+  { tone: "bg-orange-50 text-orange-600", icon: Clock, value: "1–2 days", label: "For most filings" },
+  { tone: "bg-emerald-50 text-emerald-600", icon: CheckCircle2, value: "₹0", label: "Hidden charges" },
+  { tone: "bg-violet-50 text-violet-600", icon: Laptop, value: "100%", label: "Online, on WhatsApp" },
 ];
 
 const regFaqs = [
@@ -48,7 +48,7 @@ export default function RegistrationsPage() {
           {highlights.map((h, i) => (
             <Reveal key={h.label} delay={i * 0.06}>
               <div className="card h-full p-6 text-center shadow-lg">
-                <h.icon className="mx-auto h-6 w-6 text-brand" />
+                <span className={`mx-auto grid h-12 w-12 place-items-center rounded-full ${h.tone}`}><h.icon className="h-6 w-6" /></span>
                 <p className="mt-2 text-3xl font-extrabold text-navy">{h.value}</p>
                 <p className="text-sm text-muted">{h.label}</p>
               </div>
@@ -57,7 +57,7 @@ export default function RegistrationsPage() {
         </div>
       </section>
 
-      <section id="price-list" className="scroll-mt-32 py-20">
+      <section id="price-list" className="scroll-mt-32 bg-gradient-to-b from-white via-brand-soft/50 to-white py-20">
         <div className="container-x">
           <SectionHeading eyebrow="Price list 2026" title="Pick a service. Pay one fixed fee." sub="Every price below is our final service fee. Tap Enquire to get the document list on WhatsApp." />
           <RegistrationGrid />

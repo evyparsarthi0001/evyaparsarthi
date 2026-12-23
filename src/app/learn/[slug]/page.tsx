@@ -29,11 +29,11 @@ export default async function TrackPage({ params }: PageProps<"/learn/[slug]">) 
       <section className="py-14">
         <div className="container-x max-w-3xl">
           <Link href="/learn" className="mb-6 inline-flex items-center gap-1.5 text-sm font-bold text-brand"><ArrowLeft className="h-4 w-4" /> All tracks</Link>
-          <LessonList slug={t.slug} lessons={t.lessons} />
+          <LessonList slug={t.slug} lessons={t.lessons} color={t.color} bg={t.bg} />
           <p className="mt-8 text-xs text-muted">General information only. Rules and fees change, so confirm current details in your seller panel. GST content is not tax advice.</p>
-          <Link href={`/learn/${next.slug}`} className="card card-hover mt-8 flex items-center justify-between gap-4 p-5">
+          <Link href={`/learn/${next.slug}`} className="card card-hover mt-8 flex items-center justify-between gap-4 p-5" style={{ background: next.bg }}>
             <span><span className="block text-xs font-bold tracking-wider text-muted uppercase">Next track</span><strong className="text-navy">{next.title}</strong></span>
-            <ArrowRight className="h-5 w-5 text-brand" />
+            <ArrowRight className="h-5 w-5" style={{ color: next.color }} />
           </Link>
         </div>
       </section>

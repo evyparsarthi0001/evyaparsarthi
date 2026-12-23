@@ -1,3 +1,4 @@
+import { MarketLogo } from "@/components/MarketLogo";
 import type { Metadata } from "next";
 import { CheckCircle2 } from "lucide-react";
 import { Faq, LeadForm, Reveal } from "@/components/interactive";
@@ -53,7 +54,7 @@ export default function OffersPage() {
                 <Reveal key={o.slug} delay={(i % 2) * 0.08}>
                   <article className="card card-hover flex h-full flex-col p-7">
                     <div className="flex items-center justify-between">
-                      <span className="grid h-12 w-12 place-items-center rounded-xl text-xl font-extrabold" style={{ background: m.bg, color: m.color }}>{m.name[0]}</span>
+                      <MarketLogo name={m.name} />
                       <span className="rounded-full bg-accent-soft px-3 py-1 text-xs font-extrabold text-accent-dark">Launch offer</span>
                     </div>
                     <h3 className="mt-4 text-xl font-extrabold text-navy">{o.title}</h3>

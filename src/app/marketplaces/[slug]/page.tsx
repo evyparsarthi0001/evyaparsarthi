@@ -1,3 +1,4 @@
+import { MarketLogo } from "@/components/MarketLogo";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -37,6 +38,7 @@ export default async function MarketplacePage({ params }: PageProps<"/marketplac
           <Link href="/contact-us" className="btn btn-accent">Get free {m.name} audit</Link>
           <Link href="/#pricing" className="btn btn-ghost-light">See pricing</Link>
         </div>
+        <span className="mt-8 inline-flex rounded-2xl bg-white px-5 py-3"><MarketLogo name={m.name} size="lg" /></span>
       </PageHero>
 
       <section className="py-20">

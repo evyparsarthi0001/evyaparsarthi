@@ -1,10 +1,10 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { CheckCircle2, ChevronDown, Circle, Lightbulb } from "lucide-react";
+import { ArrowRight, CheckCircle2, ChevronDown, Circle, Lightbulb } from "lucide-react";
 import type { Lesson } from "@/lib/learn";
 
-export function LessonList({ slug, lessons }: { slug: string; lessons: Lesson[] }) {
+export function LessonList({ slug, lessons, color, bg }: { slug: string; lessons: Lesson[]; color: string; bg: string }) {
   const key = `evs-learn-${slug}`;
   const [done, setDone] = useState<number[]>([]);
   const [open, setOpen] = useState<number | null>(0);
@@ -28,13 +28,13 @@ export function LessonList({ slug, lessons }: { slug: string; lessons: Lesson[] 
 
   return (
     <div>
-      <div className="mb-6 rounded-2xl bg-paper p-5">
+      <div className="mb-6 rounded-2xl p-5" style={{ background: bg }}>
         <div className="flex items-center justify-between text-sm font-bold text-navy">
           <span>Your progress</span>
           <span>{done.length} of {lessons.length} lessons · {pct}%</span>
         </div>
         <div className="mt-2 h-2.5 overflow-hidden rounded-full bg-white" role="progressbar" aria-valuenow={pct} aria-valuemin={0} aria-valuemax={100} aria-label="Lessons completed">
-          <div className="h-full rounded-full bg-success transition-all" style={{ width: `${pct}%` }} />
+          <div className="h-full rounded-full transition-all" style={{ width: `${pct}%`, background: color }} />
         </div>
         {pct === 100 && <p className="mt-3 text-sm font-bold text-success">Track complete. Well done!</p>}
       </div>
@@ -44,13 +44,13 @@ export function LessonList({ slug, lessons }: { slug: string; lessons: Lesson[] 
           const isOpen = open === i;
           const isDone = done.includes(i);
           return (
-            <li key={l.title} className="card overflow-hidden">
+            <li key={l.title} className="card overflow-hidden" style={isOpen ? { borderColor: color } : undefined}>
               <button
                 onClick={() => setOpen(isOpen ? null : i)}
                 aria-expanded={isOpen}
                 className="flex w-full items-center gap-4 p-5 text-left"
               >
-                <span className={`grid h-9 w-9 shrink-0 place-items-center rounded-full text-sm font-extrabold ${isDone ? "bg-success text-white" : "bg-brand-soft text-brand"}`}>{i + 1}</span>
+                <span className={`grid h-9 w-9 shrink-0 place-items-center rounded-full text-sm font-extrabold ${isDone ? "bg-success text-white" : ""}`} style={isDone ? undefined : isOpen ? { background: color, color: "#fff" } : { background: bg, color }}>{i + 1}</span>
                 <span className="flex-1 font-extrabold text-navy">{l.title}</span>
                 <ChevronDown className={`h-5 w-5 shrink-0 text-muted transition ${isOpen ? "rotate-180" : ""}`} />
               </button>
@@ -63,10 +63,17 @@ export function LessonList({ slug, lessons }: { slug: string; lessons: Lesson[] 
                       <span><strong>Tip:</strong> {l.tip}</span>
                     </p>
                   )}
-                  <button onClick={() => toggle(i)} className={`mt-4 inline-flex items-center gap-2 text-sm font-bold ${isDone ? "text-success" : "text-brand"}`}>
+                  <div className="mt-4 flex flex-wrap items-center justify-between gap-3">
+                  <button onClick={() => toggle(i)} className={`inline-flex items-center gap-2 text-sm font-bold ${isDone ? "text-success" : "text-brand"}`}>
                     {isDone ? <CheckCircle2 className="h-5 w-5" /> : <Circle className="h-5 w-5" />}
                     {isDone ? "Completed" : "Mark as done"}
                   </button>
+                  {i < lessons.length - 1 && (
+                    <button onClick={() => setOpen(i + 1)} className="inline-flex items-center gap-1.5 text-sm font-bold text-navy">
+                      Next lesson <ArrowRight className="h-4 w-4" />
+                    </button>
+                  )}
+                  </div>
                 </div>
               )}
             </li>

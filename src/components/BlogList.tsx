@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useState } from "react";
 import { ArrowRight, Clock, Search } from "lucide-react";
+import { MarketLogo } from "@/components/MarketLogo";
 import { categories, formatDate, posts, readMinutes, type Post } from "@/lib/blog";
 
 const tone: Record<Post["category"], string> = {
@@ -16,14 +17,19 @@ const tone: Record<Post["category"], string> = {
 
 export function PostCard({ p }: { p: Post }) {
   return (
-    <Link href={`/blog/${p.slug}`} className="card card-hover group flex h-full flex-col p-6">
-      <span className={`w-fit rounded-full px-3 py-1 text-xs font-bold ${tone[p.category]}`}>{p.category}</span>
-      <h3 className="mt-4 text-lg leading-snug font-extrabold text-navy group-hover:text-brand">{p.title}</h3>
+    <Link href={`/blog/${p.slug}`} className="card card-hover group flex h-full flex-col overflow-hidden">
+      <span className={`flex h-20 items-center justify-between px-6 ${tone[p.category]}`}>
+        <span className="text-xs font-extrabold tracking-wider uppercase">{p.category}</span>
+        {["Amazon", "Flipkart", "Myntra", "Meesho"].includes(p.category) && <span className="rounded-xl bg-white px-2 py-1"><MarketLogo name={p.category} size="sm" decorative /></span>}
+      </span>
+      <span className="flex flex-1 flex-col p-6">
+      <h3 className="text-lg leading-snug font-extrabold text-navy group-hover:text-brand">{p.title}</h3>
       <p className="mt-2 flex-1 text-sm leading-relaxed text-muted">{p.excerpt}</p>
       <div className="mt-5 flex items-center justify-between text-xs text-muted">
         <span className="flex items-center gap-1.5"><Clock className="h-3.5 w-3.5" />{readMinutes(p)} min read · {formatDate(p.date)}</span>
         <ArrowRight className="h-4 w-4 text-brand transition group-hover:translate-x-1" />
       </div>
+      </span>
     </Link>
   );
 }

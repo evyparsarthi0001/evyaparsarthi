@@ -1,5 +1,6 @@
+import { MarketLogo } from "@/components/MarketLogo";
 import Link from "next/link";
-import { ArrowRight, CheckCircle2, Clock, MessageCircle, ShieldCheck, TrendingUp, Zap } from "lucide-react";
+import { ArrowRight, CheckCircle2, Clock, ShieldCheck, TrendingUp, Zap } from "lucide-react";
 import { coreServices, expertise, marketplaces, registrationServices, stats, waLink } from "@/lib/site";
 
 export { PricingPlans } from "./Pricing";
@@ -28,9 +29,8 @@ export function HeroDashboard() {
         <div className="mt-4 grid grid-cols-2 gap-3">
           {marketplaces.map((m) => (
             <div key={m.slug} className="flex items-center gap-2.5 rounded-xl border border-line p-3">
-              <span className="grid h-8 w-8 place-items-center rounded-lg text-sm font-extrabold text-white" style={{ background: m.color }}>{m.name[0]}</span>
               <div className="min-w-0">
-                <p className="text-sm font-bold text-navy">{m.name}</p>
+                <MarketLogo name={m.name} size="sm" />
                 <p className="flex items-center gap-1 text-xs text-success"><CheckCircle2 className="h-3 w-3" /> Managed</p>
               </div>
             </div>
@@ -100,7 +100,7 @@ export function MarketplaceGrid() {
       {marketplaces.map((m, i) => (
         <Reveal key={m.slug} delay={i * 0.08}>
           <Link href={`/marketplaces/${m.slug}`} className="card card-hover group flex h-full flex-col p-6">
-            <span className="grid h-14 w-14 place-items-center rounded-2xl text-2xl font-extrabold" style={{ background: m.bg, color: m.color }}>{m.name[0]}</span>
+            <span className="self-start"><MarketLogo name={m.name} size="lg" decorative /></span>
             <h3 className="mt-4 text-xl font-extrabold text-navy">{m.name}</h3>
             <p className="mt-2 flex-1 text-sm leading-relaxed text-muted">{m.short}</p>
             <span className="mt-4 flex items-center gap-1 text-sm font-bold text-brand">View service <ArrowRight className="h-4 w-4 transition group-hover:translate-x-1" /></span>
@@ -196,7 +196,7 @@ export function CtaBanner({ title = "Let's grow your business together", sub = "
         <p className="relative mt-3 text-blue-100">{sub}</p>
         <div className="relative mt-8 flex flex-wrap justify-center gap-3">
           <Link href="/contact-us" className="btn btn-accent">Book free consultation</Link>
-          <a href={waLink()} target="_blank" rel="noopener" className="btn btn-ghost-light"><MessageCircle className="h-5 w-5" /> Chat on WhatsApp</a>
+          <a href={waLink()} target="_blank" rel="noopener" className="btn btn-ghost-light"><WhatsAppIcon /> Chat on WhatsApp</a>
         </div>
       </div>
     </Reveal>

@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ArrowRight, BookOpen, Calculator, Wrench } from "lucide-react";
+import { Calculator, Wrench } from "lucide-react";
 import { Reveal } from "@/components/interactive";
+import { TrackGrid } from "@/components/TrackGrid";
 import { CtaBanner } from "@/components/sections";
 import { PageHero, SectionHeading } from "@/components/ui";
 import { tracks } from "@/lib/learn";
@@ -11,30 +12,36 @@ export const metadata: Metadata = {
   description: "Free step-by-step guides for new online sellers: Amazon, Flipkart, Myntra and Meesho basics, GST for sellers, and ads and growth.",
 };
 
+const path = [
+  { step: "1", title: "Learn your marketplace", text: "Start with Amazon, Flipkart, Myntra or Meesho basics.", href: "#tracks", tone: "bg-blue-50 text-blue-700" },
+  { step: "2", title: "Sort out GST", text: "Understand GST and the registrations a seller may need.", href: "/learn/gst-for-sellers", tone: "bg-emerald-50 text-emerald-700" },
+  { step: "3", title: "Grow with ads", text: "Once you are listed, learn ads, keywords and reports.", href: "/learn/ads-and-growth", tone: "bg-violet-50 text-violet-700" },
+];
+
 export default function LearnPage() {
   return (
     <>
       <PageHero eyebrow="Free learning hub · सीखें" title="Learn to sell online, step by step" sub="Simple guides for new sellers, with Hindi tips along the way. Free, no sign-up. Track your progress as you go." />
 
-      <section className="py-20">
-        <div className="container-x">
-          <SectionHeading eyebrow="Learning tracks" title="Pick a track and start" sub="Each track has short lessons you can finish in a few minutes. New? Start with your marketplace, then read the GST track." />
-          <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
-            {tracks.map((t, i) => (
-              <Reveal key={t.slug} delay={(i % 3) * 0.07}>
-                <Link href={`/learn/${t.slug}`} className="card card-hover group flex h-full flex-col p-6">
-                  <span className="grid h-12 w-12 place-items-center rounded-xl text-lg font-extrabold" style={{ background: t.bg, color: t.color }}><BookOpen className="h-6 w-6" /></span>
-                  <p className="mt-4 text-xs font-extrabold tracking-wider uppercase" style={{ color: t.color }}>{t.level}</p>
-                  <h3 className="mt-1 text-xl font-extrabold text-navy">{t.title}</h3>
-                  <p className="mt-2 flex-1 text-[15px] text-muted">{t.short}</p>
-                  <span className="mt-4 flex items-center justify-between text-sm font-bold text-brand">
-                    <span>{t.lessons.length} lessons</span>
-                    <span className="inline-flex items-center gap-1.5">Start learning <ArrowRight className="h-4 w-4 transition group-hover:translate-x-1" /></span>
-                  </span>
+      <section className="container-x relative z-10 -mt-10">
+        <ol className="grid gap-4 md:grid-cols-3">
+          {path.map((p, i) => (
+            <li key={p.step}>
+              <Reveal delay={i * 0.06} className="h-full">
+                <Link href={p.href} className="card card-hover flex h-full gap-4 p-5 shadow-lg">
+                  <span className={`grid h-10 w-10 shrink-0 place-items-center rounded-full font-extrabold ${p.tone}`}>{p.step}</span>
+                  <span><strong className="block text-navy">{p.title}</strong><span className="text-sm text-muted">{p.text}</span></span>
                 </Link>
               </Reveal>
-            ))}
-          </div>
+            </li>
+          ))}
+        </ol>
+      </section>
+
+      <section id="tracks" className="scroll-mt-32 py-20">
+        <div className="container-x">
+          <SectionHeading eyebrow="Learning tracks" title="Pick a track and start" sub="Each track has short lessons you can finish in a few minutes. New? Start with your marketplace, then read the GST track." />
+          <TrackGrid tracks={tracks} />
         </div>
       </section>
 

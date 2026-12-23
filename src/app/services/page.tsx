@@ -1,3 +1,4 @@
+import { MarketLogo } from "@/components/MarketLogo";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowRight, CheckCircle2, Calculator, Wrench } from "lucide-react";
@@ -172,8 +173,8 @@ export default function ServicesPage() {
               const m = marketplaces.find((x) => x.slug === e.slug)!;
               return (
                 <Reveal key={e.slug} delay={i * 0.06}>
-                  <Link href={`/marketplaces/${m.slug}`} className="card card-hover flex h-full gap-4 p-6">
-                    <span className="grid h-12 w-12 shrink-0 place-items-center rounded-xl text-xl font-extrabold" style={{ background: m.bg, color: m.color }}>{m.name[0]}</span>
+                  <Link href={`/marketplaces/${m.slug}`} className="card card-hover flex h-full flex-col gap-4 p-6 sm:flex-row">
+                    <MarketLogo name={m.name} decorative />
                     <span><strong className="block text-lg text-navy">{m.name}</strong><span className="text-[15px] text-muted">{e.text}</span></span>
                   </Link>
                 </Reveal>

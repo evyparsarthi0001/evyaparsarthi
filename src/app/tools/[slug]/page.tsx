@@ -1,12 +1,13 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ArrowLeft, Lightbulb } from "lucide-react";
+import { ArrowLeft, ArrowRight, Lightbulb } from "lucide-react";
 import { CtaBanner } from "@/components/sections";
 import { PageHero } from "@/components/ui";
 import { ImageChecker, ImageTool } from "@/components/tools/ImageTools";
 import { LabelCrop, PdfMerge, PdfSplit } from "@/components/tools/PdfTools";
 import { toolBySlug, tools } from "@/lib/tools";
+import { toolStyle } from "@/lib/toolStyle";
 
 export function generateStaticParams() {
   return tools.map((t) => ({ slug: t.slug }));
@@ -38,11 +39,20 @@ export default async function ToolPage({ params }: PageProps<"/tools/[slug]">) {
         <div className="container-x">
           <Link href="/tools" className="mb-6 inline-flex items-center gap-1.5 text-sm font-bold text-brand"><ArrowLeft className="h-4 w-4" /> All tools</Link>
           {views[t.slug]}
-          <div className="mt-12 rounded-2xl bg-paper p-6">
+          <div className={`mt-12 rounded-2xl p-6 ${toolStyle[t.group].head}`}>
             <p className="mb-3 flex items-center gap-2 font-extrabold text-navy"><Lightbulb className="h-5 w-5 text-accent-dark" /> Tips</p>
             <ul className="list-disc space-y-1.5 pl-5 text-[15px] text-ink">
               {t.tips.map((x) => <li key={x}>{x}</li>)}
             </ul>
+          </div>
+          <h2 className="mt-12 mb-5 text-xl font-extrabold text-navy">More tools</h2>
+          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+            {tools.filter((x) => x.slug !== t.slug).map((x) => (
+              <Link key={x.slug} href={`/tools/${x.slug}`} className={`card card-hover flex items-center justify-between gap-3 p-4 text-sm font-bold text-navy`}>
+                {x.title}
+                <ArrowRight className={`h-4 w-4 shrink-0 ${toolStyle[x.group].icon}`} />
+              </Link>
+            ))}
           </div>
         </div>
       </section>

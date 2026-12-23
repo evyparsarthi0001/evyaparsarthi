@@ -1,3 +1,4 @@
+import { MarketLogo } from "@/components/MarketLogo";
 import Link from "next/link";
 import { ArrowRight, BarChart3, CheckCircle2, Compass, Handshake, Search, Target, UserCheck, Users } from "lucide-react";
 import { faqs, marketplaces, waLink } from "@/lib/site";
@@ -70,8 +71,8 @@ export default function Home() {
           <div className="marquee flex w-max gap-12">
             {[...Array(4)].flatMap((_, k) =>
               marketplaces.map((m) => (
-                <span key={`${k}-${m.slug}`} className="flex items-center gap-2 text-lg font-extrabold whitespace-nowrap" style={{ color: m.color }}>
-                  <span className="h-2 w-2 rounded-full" style={{ background: m.color }} /> {m.name} seller services
+                <span key={`${k}-${m.slug}`} className="flex items-center gap-2 text-lg font-extrabold whitespace-nowrap text-navy">
+                  <MarketLogo name={m.name} /> seller services
                 </span>
               )),
             )}

@@ -1,5 +1,6 @@
 "use client";
 
+import { MarketLogo } from "@/components/MarketLogo";
 import { useMemo, useState } from "react";
 import { Info } from "lucide-react";
 import { marketplaces, waLink } from "@/lib/site";
@@ -96,7 +97,7 @@ export function ProfitCalculator() {
           <p className="mb-2 text-sm font-semibold text-navy">Marketplace</p>
           <div className="flex flex-wrap gap-2" role="tablist" aria-label="Marketplace">
             {marketplaces.map((m) => (
-              <button key={m.slug} role="tab" aria-selected={mk === m.name} onClick={() => setMk(m.name)} className={`rounded-full px-4 py-2 text-sm font-bold transition ${mk === m.name ? "text-white" : "border border-line bg-white text-ink hover:border-brand"}`} style={mk === m.name ? { background: m.color } : undefined}>{m.name}</button>
+              <button key={m.slug} role="tab" aria-selected={mk === m.name} onClick={() => setMk(m.name)} aria-label={m.name} className={`rounded-xl border-2 bg-white px-3 py-2 transition ${mk === m.name ? "shadow-md" : "border-line hover:border-brand"}`} style={mk === m.name ? { borderColor: m.color } : undefined}><MarketLogo name={m.name} size="sm" decorative /></button>
             ))}
           </div>
         </div>

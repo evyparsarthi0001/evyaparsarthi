@@ -87,15 +87,15 @@ export function Footer() {
           <p className="mt-1 text-sm text-muted">{site.hours}</p>
           <ul className="mt-4 space-y-3 text-sm font-semibold text-navy">
             <li className="flex items-center gap-3">
-              <span className="grid h-9 w-9 shrink-0 place-items-center rounded-xl bg-blue-100 text-blue-700"><Phone className="h-4 w-4" /></span>
+              <span className="grid h-9 w-9 shrink-0 place-items-center icon-tile rounded-xl bg-blue-100 text-blue-700"><Phone className="h-4 w-4" /></span>
               <a href={site.phoneHref} className="hover:text-brand">{site.phoneDisplay}</a>
             </li>
             <li className="flex items-center gap-3">
-              <span className="grid h-9 w-9 shrink-0 place-items-center rounded-xl bg-orange-100 text-orange-700"><Mail className="h-4 w-4" /></span>
+              <span className="grid h-9 w-9 shrink-0 place-items-center icon-tile rounded-xl bg-orange-100 text-orange-700"><Mail className="h-4 w-4" /></span>
               <a href={`mailto:${site.email}`} className="min-w-0 break-words text-[13px] hover:text-brand">{site.email}</a>
             </li>
             <li className="flex items-start gap-3">
-              <span className="grid h-9 w-9 shrink-0 place-items-center rounded-xl bg-emerald-100 text-emerald-700"><MapPin className="h-4 w-4" /></span>
+              <span className="grid h-9 w-9 shrink-0 place-items-center icon-tile rounded-xl bg-emerald-100 text-emerald-700"><MapPin className="h-4 w-4" /></span>
               <address className="min-w-0 text-[13px] leading-relaxed font-normal not-italic">{site.legalName}, {site.address}</address>
             </li>
           </ul>

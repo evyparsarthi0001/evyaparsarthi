@@ -61,7 +61,7 @@ export function CityGrid() {
                 <span aria-hidden className={`block h-1 ${s.bar}`} />
                 <span className="flex flex-1 flex-col p-5">
                 <span className="flex items-center gap-3">
-                  <span className={`grid h-10 w-10 shrink-0 place-items-center rounded-xl ${s.icon}`}><MapPin className="h-5 w-5" /></span>
+                  <span className={`grid h-10 w-10 shrink-0 place-items-center icon-tile rounded-xl ${s.icon}`}><MapPin className="h-5 w-5" /></span>
                   <span className="flex-1">
                     <span className="block font-extrabold text-navy">{c.name}</span>
                     <span className="block text-xs text-muted">{c.state}</span>

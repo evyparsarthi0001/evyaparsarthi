@@ -4,7 +4,7 @@ import { MarketLogo } from "@/components/MarketLogo";
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { AnimatePresence, motion } from "framer-motion";
-import { ChevronLeft, ChevronRight, Plus, Quote, Rocket, ShieldCheck, Sparkles, Star } from "lucide-react";
+import { ChevronLeft, ChevronRight, Plus, Quote, Rocket, ShieldCheck, Sparkles, Star, BadgeCheck, Building2, Clock, FileText, TrendingUp } from "lucide-react";
 import { faqs as allFaqs, registrationServices, testimonials, waLink, type RegService } from "@/lib/site";
 import { WhatsAppIcon } from "./ui";
 
@@ -187,7 +187,7 @@ export function PromoSlider() {
             className="flex min-h-[180px] flex-col items-start gap-6 md:flex-row md:items-center md:justify-between"
           >
             <div className="flex items-start gap-5">
-              <span className="grid h-14 w-14 shrink-0 place-items-center rounded-2xl bg-navy text-accent"><Icon className="h-7 w-7" /></span>
+              <span className="grid h-14 w-14 shrink-0 place-items-center icon-tile rounded-2xl bg-navy text-accent"><Icon className="h-7 w-7" /></span>
               <div>
                 <p className="text-xs font-extrabold tracking-wider text-brand uppercase">{s.kicker}</p>
                 <h3 className="mt-1 text-2xl font-extrabold text-navy sm:text-3xl">{s.title}</h3>
@@ -255,13 +255,13 @@ export function Testimonials() {
 /* ---------- Registration services grid with filters ---------- */
 const cats = ["All services", "GST and tax", "Registration", "Licences and IP", "Loan reports"] as const;
 
-/* one colour per category, used on the filter pills and cards */
+/* one colour and icon per category, used on the filter pills and cards */
 const catStyle = {
-  "All services": { on: "bg-navy text-white", dot: "bg-accent", bar: "", chip: "", price: "", btn: "" },
-  "GST and tax": { on: "bg-blue-100 text-blue-900", dot: "bg-blue-400", bar: "from-blue-300 to-sky-200", chip: "bg-blue-50 text-blue-700", price: "text-blue-900", btn: "bg-blue-50 text-blue-800 hover:bg-blue-100" },
-  "Registration": { on: "bg-emerald-100 text-emerald-900", dot: "bg-emerald-400", bar: "from-emerald-300 to-teal-200", chip: "bg-emerald-50 text-emerald-700", price: "text-emerald-900", btn: "bg-emerald-50 text-emerald-800 hover:bg-emerald-100" },
-  "Licences and IP": { on: "bg-violet-100 text-violet-900", dot: "bg-violet-400", bar: "from-violet-300 to-fuchsia-200", chip: "bg-violet-50 text-violet-700", price: "text-violet-900", btn: "bg-violet-50 text-violet-800 hover:bg-violet-100" },
-  "Loan reports": { on: "bg-orange-100 text-orange-900", dot: "bg-orange-400", bar: "from-orange-300 to-amber-200", chip: "bg-orange-50 text-orange-700", price: "text-orange-900", btn: "bg-orange-50 text-orange-800 hover:bg-orange-100" },
+  "All services": { on: "bg-navy text-white", dot: "bg-accent", icon: FileText, ink: "text-navy", tile: "", btn: "", glow: "" },
+  "GST and tax": { on: "bg-blue-600 text-white", dot: "bg-blue-500", icon: FileText, ink: "text-blue-700", tile: "from-blue-400 to-blue-700 shadow-[8px_10px_0_#dbeafe]", btn: "bg-blue-700 shadow-[0_4px_0_#1e3a8a]", glow: "shadow-[0_22px_34px_-16px_rgba(29,78,216,0.45)]" },
+  "Registration": { on: "bg-emerald-600 text-white", dot: "bg-emerald-500", icon: Building2, ink: "text-emerald-700", tile: "from-emerald-500 to-emerald-800 shadow-[8px_10px_0_#d1fae5]", btn: "bg-emerald-700 shadow-[0_4px_0_#064e3b]", glow: "shadow-[0_22px_34px_-16px_rgba(4,120,87,0.45)]" },
+  "Licences and IP": { on: "bg-violet-600 text-white", dot: "bg-violet-500", icon: BadgeCheck, ink: "text-violet-700", tile: "from-violet-400 to-violet-700 shadow-[8px_10px_0_#ede9fe]", btn: "bg-violet-700 shadow-[0_4px_0_#4c1d95]", glow: "shadow-[0_22px_34px_-16px_rgba(109,40,217,0.45)]" },
+  "Loan reports": { on: "bg-orange-600 text-white", dot: "bg-orange-500", icon: TrendingUp, ink: "text-orange-700", tile: "from-orange-600 to-orange-800 shadow-[8px_10px_0_#ffedd5]", btn: "bg-orange-700 shadow-[0_4px_0_#7c2d12]", glow: "shadow-[0_22px_34px_-16px_rgba(194,65,12,0.45)]" },
 } as const;
 
 export function RegistrationGrid({ items = registrationServices }: { items?: RegService[] }) {
@@ -285,7 +285,11 @@ export function RegistrationGrid({ items = registrationServices }: { items?: Reg
       </div>
       <motion.div layout className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
         <AnimatePresence mode="popLayout">
-          {list.map((s) => (
+          {list.map((s) => {
+            const st = catStyle[s.category];
+            /* "₹9,500 + govt. fees" shows the amount large and the rest underneath */
+            const [, amount, extra] = s.price.match(/^(\S+)\s*(.*)$/) ?? ["", s.price, ""];
+            return (
             <motion.article
               layout
               key={s.name}
@@ -293,23 +297,19 @@ export function RegistrationGrid({ items = registrationServices }: { items?: Reg
               animate={{ opacity: 1, scale: 1 }}
               exit={{ opacity: 0, scale: 0.96 }}
               transition={{ duration: 0.25 }}
-              className="card card-hover relative flex flex-col overflow-hidden p-6"
+              className={`relative flex flex-col items-center rounded-3xl bg-white p-6 text-center ${st.glow}`}
             >
-              <span aria-hidden className={`absolute inset-x-0 top-0 h-1 bg-gradient-to-r ${catStyle[s.category].bar}`} />
-              {s.popular && <span className="absolute right-5 top-5 rounded-full bg-accent-soft px-2.5 py-1 text-xs font-bold text-accent-dark">Popular</span>}
-              <span className={`self-start rounded-full px-2.5 py-1 text-xs font-bold tracking-wider uppercase ${catStyle[s.category].chip}`}>{s.category}</span>
-              <h3 className="mt-2 pr-16 text-lg font-extrabold text-navy">{s.name}</h3>
+              {s.popular && <span className="absolute right-4 top-4 rounded-full bg-accent-soft px-2.5 py-0.5 text-xs font-bold text-accent-dark">Popular</span>}
+              <span aria-hidden className={`mt-1 mb-5 grid h-16 w-16 -rotate-8 place-items-center rounded-2xl bg-gradient-to-br text-white ${st.tile}`}><st.icon className="h-8 w-8" /></span>
+              <span className={`text-xs font-bold tracking-wider uppercase ${st.ink}`}>{s.category}</span>
+              <h3 className="mt-2 text-lg font-extrabold text-navy">{s.name}</h3>
               <p className="mt-2 flex-1 text-sm leading-relaxed text-muted">{s.text}</p>
-              <div className="mt-5 flex items-end justify-between border-t border-line pt-4">
-                <div>
-                  <span className="block text-xs text-muted">Our fee</span>
-                  <span className={`text-2xl font-extrabold ${catStyle[s.category].price}`}>{s.price}</span>
-                </div>
-                {s.time && <span className="rounded-full bg-paper px-3 py-1 text-xs font-bold text-muted">{s.time}</span>}
-              </div>
-              <a href={waLink(`Hi, I want ${s.name} (${s.price}). Please share the document list.`)} target="_blank" rel="noopener" className={`btn mt-4 w-full text-sm ${catStyle[s.category].btn}`}>Enquire now</a>
+              <p className="mt-4"><span className="sr-only">Our fee </span><span className="text-3xl font-extrabold text-navy">{amount}</span>{extra && <span className="ml-1 text-sm font-bold text-muted">{extra}</span>}</p>
+              {s.time && <p className="mt-1 flex items-center gap-1.5 text-xs font-bold text-muted"><Clock aria-hidden className="h-4 w-4" />{s.time}</p>}
+              <a href={waLink(`Hi, I want ${s.name} (${s.price}). Please share the document list.`)} target="_blank" rel="noopener" className={`btn mt-5 w-full text-sm text-white ${st.btn}`}>Enquire now</a>
             </motion.article>
-          ))}
+            );
+          })}
         </AnimatePresence>
       </motion.div>
     </div>

@@ -113,7 +113,7 @@ export default function AboutPage() {
               <Reveal key={w.title} delay={i * 0.07}>
                 <div className="card relative h-full overflow-hidden p-6">
                   <span className={`absolute inset-x-0 top-0 h-1 ${tones[i].bar}`} />
-                  <span className={`grid h-12 w-12 place-items-center rounded-xl ${tones[i].icon}`}><w.icon className="h-6 w-6" /></span>
+                  <span className={`grid h-12 w-12 place-items-center icon-tile rounded-xl ${tones[i].icon}`}><w.icon className="h-6 w-6" /></span>
                   <h3 className="mt-3 font-extrabold text-navy">{w.title}</h3>
                   <p className="mt-1.5 text-[15px] text-muted">{w.text}</p>
                 </div>
@@ -129,7 +129,7 @@ export default function AboutPage() {
             {values.map((v, i) => (
               <Reveal key={v.title} delay={i * 0.08}>
                 <div className={`h-full rounded-[18px] border border-line bg-gradient-to-b ${tones[i].wash} to-white p-7 text-center`}>
-                  <span className={`mx-auto grid h-14 w-14 place-items-center rounded-2xl ${tones[i].icon}`}><v.icon className="h-7 w-7" /></span>
+                  <span className={`mx-auto grid h-14 w-14 place-items-center icon-tile rounded-2xl ${tones[i].icon}`}><v.icon className="h-7 w-7" /></span>
                   <h3 className="mt-4 text-lg font-extrabold text-navy">{v.title}</h3>
                   <p className="mt-2 text-muted">{v.text}</p>
                 </div>

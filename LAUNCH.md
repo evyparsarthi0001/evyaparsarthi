@@ -23,7 +23,7 @@ Last reviewed after the contact details, founders, refund policy and learning hu
 
 These were written as sensible defaults. Please confirm each one, or tell me to change it.
 
-- [x] **Pricing** (`pricing` in `src/lib/site.ts`): free setup and 30-SKU listing; Growth package ₹2,999 / ₹5,499 / ₹7,499 for 1, 2 or 3 months; brand store and A+ bundle ₹5,000 for up to 200 SKUs. Confirm you can deliver every line at these prices.
+- [x] **Pricing** (`pricing` in `src/lib/site.ts`): free setup and 30-SKU listing; Growth package ₹2,999 / ₹5,499 / ₹7,499 for 1, 2 or 3 months; brand store and A+ bundle ₹5,000 for up to 200 SKUs; Meesho is lower at ₹1,999 / ₹3,699 / ₹4,999 and ₹2,999. Confirm you can deliver every line at these prices.
 - [x] Home page hero: "Free audit", "Dedicated account manager", "Hindi and English support" (confirmed)
 - [ ] **"Dedicated account manager"** on the home page: with a small team, confirm this is accurate
 - [ ] **Registration prices** (GST ₹1,000, MSME ₹500 and so on): confirm you will honour each price

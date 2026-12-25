@@ -3,7 +3,8 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowRight, CheckCircle2, Calculator, Wrench } from "lucide-react";
 import { Faq, Reveal } from "@/components/interactive";
-import { CoreServices, CtaBanner, MarketplaceGrid, PricingPlans, ProcessTimeline } from "@/components/sections";
+import { CoreServices, CtaBanner, MarketplaceGrid, ProcessTimeline } from "@/components/sections";
+import { PricingSection } from "@/components/Pricing";
 import { PageHero, SectionHeading } from "@/components/ui";
 import { faqs, marketplaces } from "@/lib/site";
 
@@ -158,12 +159,7 @@ export default function ServicesPage() {
         </div>
       </section>
 
-      <section className="py-20">
-        <div className="container-x">
-          <SectionHeading eyebrow="Pricing" title="Simple, transparent pricing" />
-          <PricingPlans />
-        </div>
-      </section>
+      <PricingSection />
 
       <section className="py-20">
         <div className="container-x">

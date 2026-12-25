@@ -41,7 +41,7 @@ export function TrackGrid({ tracks }: { tracks: Track[] }) {
           <Reveal key={t.slug} delay={(i % 3) * 0.07} className="h-full">
             <Link href={`/learn/${t.slug}`} className="card card-hover group flex h-full flex-col overflow-hidden">
               <div className="flex items-center justify-between p-6" style={{ background: t.bg }}>
-                <span className="grid h-12 w-12 place-items-center rounded-xl bg-white shadow-sm" style={{ color: t.color }}><Icon className="h-6 w-6" /></span>
+                <span className="grid h-12 w-12 place-items-center icon-tile rounded-xl bg-white shadow-sm" style={{ color: t.color }}><Icon className="h-6 w-6" /></span>
                 <span className="rounded-full bg-white px-3 py-1 text-xs font-bold text-navy">{t.level}</span>
               </div>
               <div className="flex flex-1 flex-col p-6">

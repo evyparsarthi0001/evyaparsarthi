@@ -121,7 +121,7 @@ export function Expertise() {
           <Reveal key={e.title} delay={i * 0.06}>
             <article className="card card-hover grid gap-6 p-7 md:grid-cols-[1fr_1.3fr] md:items-center">
               <div className="flex gap-4">
-                <span className="grid h-12 w-12 shrink-0 place-items-center rounded-xl bg-accent-soft text-accent-dark"><Icon className="h-6 w-6" /></span>
+                <span className="grid h-12 w-12 shrink-0 place-items-center icon-tile rounded-xl bg-accent-soft text-accent-dark"><Icon className="h-6 w-6" /></span>
                 <div>
                   <h3 className="text-xl font-extrabold text-navy">{e.title}</h3>
                   <p className="mt-1.5 text-[15px] text-muted">{e.text}</p>

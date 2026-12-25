@@ -49,7 +49,7 @@ export function ToolGrid() {
           return (
             <Link key={href} href={href} className="card card-hover group flex flex-col overflow-hidden">
               <div className={`flex items-center justify-between p-6 ${s.head}`}>
-                <span className={`grid h-12 w-12 place-items-center rounded-xl bg-white shadow-sm ${s.icon}`}><Icon className="h-6 w-6" /></span>
+                <span className={`grid h-12 w-12 place-items-center icon-tile rounded-xl bg-white shadow-sm ${s.icon}`}><Icon className="h-6 w-6" /></span>
                 <span className="rounded-full bg-white px-3 py-1 text-xs font-bold text-navy">{group}</span>
               </div>
               <div className="flex flex-1 flex-col p-6">

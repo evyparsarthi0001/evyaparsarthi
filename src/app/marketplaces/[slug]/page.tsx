@@ -4,7 +4,8 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowRight, CheckCircle2 } from "lucide-react";
 import { Faq, LeadForm, Reveal } from "@/components/interactive";
-import { CtaBanner, PricingPlans } from "@/components/sections";
+import { CtaBanner } from "@/components/sections";
+import { PricingSection } from "@/components/Pricing";
 import { PageHero, SectionHeading } from "@/components/ui";
 import { cities, cityPath, expectNote, marketplaceContent, plan90, process6 } from "@/lib/content";
 import { marketplaces } from "@/lib/site";
@@ -126,12 +127,7 @@ export default async function MarketplacePage({ params }: PageProps<"/marketplac
         </div>
       </section>
 
-      <section className="py-20">
-        <div className="container-x">
-          <SectionHeading eyebrow="Pricing" title="Simple, transparent pricing" />
-          <PricingPlans />
-        </div>
-      </section>
+      <PricingSection market={m.name as "Amazon" | "Flipkart" | "Myntra" | "Meesho"} />
 
       <section className="bg-paper py-20">
         <div className="container-x max-w-4xl">

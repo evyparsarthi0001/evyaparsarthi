@@ -51,7 +51,7 @@ export default function CityIndex() {
             {why.map((w, i) => (
               <Reveal key={w.title} delay={i * 0.07}>
                 <div className="card h-full p-6">
-                  <span className={`grid h-12 w-12 place-items-center rounded-full ${w.tone}`}><w.icon className="h-6 w-6" /></span>
+                  <span className={`grid h-12 w-12 place-items-center icon-tile rounded-full ${w.tone}`}><w.icon className="h-6 w-6" /></span>
                   <h3 className="mt-4 font-extrabold text-navy">{w.title}</h3>
                   <p className="mt-2 text-sm text-muted">{w.text}</p>
                 </div>

@@ -2,34 +2,30 @@
 
 import Link from "next/link";
 import { useState } from "react";
-import { ArrowRight, Clock, Search } from "lucide-react";
+import { ArrowRight, Clock, FileText, Package, Search, Shirt, ShoppingBag, ShoppingCart, TrendingUp, type LucideIcon } from "lucide-react";
 import { MarketLogo } from "@/components/MarketLogo";
 import { categories, formatDate, posts, readMinutes, type Post } from "@/lib/blog";
 
-const tone: Record<Post["category"], string> = {
-  Amazon: "bg-orange-50 text-orange-700",
-  Flipkart: "bg-blue-50 text-blue-700",
-  Myntra: "bg-pink-50 text-pink-700",
-  Meesho: "bg-purple-50 text-purple-700",
-  "GST and registration": "bg-green-50 text-green-700",
-  "Ads and growth": "bg-yellow-50 text-yellow-800",
+const tone: Record<Post["category"], { ink: string; tile: string; btn: string; glow: string; icon: LucideIcon }> = {
+  Amazon: { ink: "text-orange-700", tile: "from-orange-500 to-orange-700 shadow-[8px_10px_0_#ffedd5]", btn: "bg-orange-700 shadow-[0_4px_0_#7c2d12]", glow: "shadow-[0_22px_34px_-16px_rgba(194,65,12,0.45)]", icon: ShoppingBag },
+  Flipkart: { ink: "text-blue-700", tile: "from-blue-400 to-blue-700 shadow-[8px_10px_0_#dbeafe]", btn: "bg-blue-700 shadow-[0_4px_0_#1e3a8a]", glow: "shadow-[0_22px_34px_-16px_rgba(29,78,216,0.45)]", icon: ShoppingCart },
+  Myntra: { ink: "text-pink-700", tile: "from-pink-400 to-pink-700 shadow-[8px_10px_0_#fce7f3]", btn: "bg-pink-700 shadow-[0_4px_0_#831843]", glow: "shadow-[0_22px_34px_-16px_rgba(190,24,93,0.45)]", icon: Shirt },
+  Meesho: { ink: "text-purple-700", tile: "from-purple-400 to-purple-700 shadow-[8px_10px_0_#f3e8ff]", btn: "bg-purple-700 shadow-[0_4px_0_#581c87]", glow: "shadow-[0_22px_34px_-16px_rgba(126,34,206,0.45)]", icon: Package },
+  "GST and registration": { ink: "text-emerald-700", tile: "from-emerald-500 to-emerald-800 shadow-[8px_10px_0_#d1fae5]", btn: "bg-emerald-700 shadow-[0_4px_0_#064e3b]", glow: "shadow-[0_22px_34px_-16px_rgba(4,120,87,0.45)]", icon: FileText },
+  "Ads and growth": { ink: "text-amber-800", tile: "from-amber-600 to-amber-800 shadow-[8px_10px_0_#fef3c7]", btn: "bg-amber-800 shadow-[0_4px_0_#78350f]", glow: "shadow-[0_22px_34px_-16px_rgba(146,64,14,0.45)]", icon: TrendingUp },
 };
 
 export function PostCard({ p }: { p: Post }) {
+  const t = tone[p.category];
   return (
-    <Link href={`/blog/${p.slug}`} className="card card-hover group flex h-full flex-col overflow-hidden">
-      <span className={`flex h-20 items-center justify-between px-6 ${tone[p.category]}`}>
-        <span className="text-xs font-extrabold tracking-wider uppercase">{p.category}</span>
-        {["Amazon", "Flipkart", "Myntra", "Meesho"].includes(p.category) && <span className="rounded-xl bg-white px-2 py-1"><MarketLogo name={p.category} size="sm" decorative /></span>}
-      </span>
-      <span className="flex flex-1 flex-col p-6">
-      <h3 className="text-lg leading-snug font-extrabold text-navy group-hover:text-brand">{p.title}</h3>
+    <Link href={`/blog/${p.slug}`} className={`group flex h-full flex-col items-center rounded-3xl bg-white p-6 text-center transition hover:-translate-y-1 ${t.glow}`}>
+      <span aria-hidden className={`mt-1 mb-5 grid h-16 w-16 -rotate-8 place-items-center rounded-2xl bg-gradient-to-br text-white transition group-hover:rotate-0 ${t.tile}`}><t.icon className="h-8 w-8" /></span>
+      <span className={`text-xs font-extrabold tracking-wider uppercase ${t.ink}`}>{p.category}</span>
+      {["Amazon", "Flipkart", "Myntra", "Meesho"].includes(p.category) && <span className="mt-1"><MarketLogo name={p.category} size="sm" decorative /></span>}
+      <h3 className="mt-2 text-lg leading-snug font-extrabold text-navy">{p.title}</h3>
       <p className="mt-2 flex-1 text-sm leading-relaxed text-muted">{p.excerpt}</p>
-      <div className="mt-5 flex items-center justify-between text-xs text-muted">
-        <span className="flex items-center gap-1.5"><Clock className="h-3.5 w-3.5" />{readMinutes(p)} min read · {formatDate(p.date)}</span>
-        <ArrowRight className="h-4 w-4 text-brand transition group-hover:translate-x-1" />
-      </div>
-      </span>
+      <span className="mt-4 flex items-center gap-1.5 text-xs font-bold text-muted"><Clock className="h-3.5 w-3.5" />{readMinutes(p)} min read · {formatDate(p.date)}</span>
+      <span className={`btn mt-5 w-full text-sm text-white ${t.btn}`}>Read the guide <ArrowRight className="h-4 w-4" /></span>
     </Link>
   );
 }

@@ -42,7 +42,7 @@ export default function ContactPage() {
               {items.map((it) => (
                 <li key={it.label}>
                   <a href={it.href} {...(it.external ? { target: "_blank", rel: "noopener" } : {})} className={`group flex h-full flex-col rounded-3xl border bg-gradient-to-b ${it.wash} to-white p-6 shadow-sm transition hover:-translate-y-1 hover:shadow-xl`}>
-                    <span className={`grid h-14 w-14 place-items-center rounded-2xl text-white shadow-md ${it.tone}`}><it.icon className="h-7 w-7" /></span>
+                    <span className={`grid h-14 w-14 place-items-center icon-tile rounded-2xl text-white shadow-md ${it.tone}`}><it.icon className="h-7 w-7" /></span>
                     <span className="mt-4 text-sm font-semibold text-muted">{it.label}</span>
                     <span className="mt-1 font-extrabold break-words text-navy">{it.value}</span>
                     <ArrowRight className="mt-3 h-5 w-5 text-brand transition group-hover:translate-x-1" />

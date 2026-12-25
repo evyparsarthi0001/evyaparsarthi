@@ -6,8 +6,9 @@ import { posts } from "@/lib/blog";
 import { PostCard } from "@/components/BlogList";
 import { Faq, LeadForm, PromoSlider, Reveal } from "@/components/interactive";
 import {
-  BusinessDeskBanner, CoreServices, CtaBanner, Expertise, HeroDashboard, MarketplaceGrid, PricingPlans, ProcessTimeline, StatsRow,
+  BusinessDeskBanner, CoreServices, CtaBanner, Expertise, HeroDashboard, MarketplaceGrid, ProcessTimeline, StatsRow,
 } from "@/components/sections";
+import { PricingSection } from "@/components/Pricing";
 import { SectionHeading, WhatsAppIcon } from "@/components/ui";
 
 const quickFacts = [
@@ -111,7 +112,7 @@ export default function Home() {
           {pillars.map((p, i) => (
             <Reveal key={p.title} delay={i * 0.08}>
               <div className="card card-hover h-full p-7 text-center">
-                <span className="mx-auto grid h-14 w-14 place-items-center rounded-full bg-accent-soft text-accent-dark"><p.icon className="h-7 w-7" /></span>
+                <span className="mx-auto grid h-14 w-14 place-items-center icon-tile rounded-full bg-accent-soft text-accent-dark"><p.icon className="h-7 w-7" /></span>
                 <h3 className="mt-4 text-lg font-extrabold text-navy">{p.title}</h3>
                 <p className="mt-2 text-[15px] text-muted">{p.text}</p>
               </div>
@@ -208,12 +209,7 @@ export default function Home() {
       <BusinessDeskBanner />
 
       {/* ============ PRICING ============ */}
-      <section id="pricing" className="py-24">
-        <div className="container-x">
-          <SectionHeading eyebrow="Pricing" title="Simple, transparent pricing" sub="Start free. Pay only when you want ads, reports or a brand store." />
-          <PricingPlans />
-        </div>
-      </section>
+      <PricingSection id="pricing" />
 
       {/* ============ TRUSTED BY ============ */}
       <section className="py-20">

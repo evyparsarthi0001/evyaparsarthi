@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { CheckCircle2, Clock, IndianRupee, Laptop, MapPin } from "lucide-react";
 import { Faq, LeadForm, RegistrationGrid, Reveal } from "@/components/interactive";
 import { CtaBanner } from "@/components/sections";
-import { PageHero, SectionHeading, WhatsAppIcon } from "@/components/ui";
+import { SectionHeading, WhatsAppIcon } from "@/components/ui";
 import { waLink } from "@/lib/site";
 
 export const metadata: Metadata = {
@@ -11,10 +11,10 @@ export const metadata: Metadata = {
 };
 
 const highlights = [
-  { tone: "bg-blue-50 text-blue-600", icon: IndianRupee, value: "16", label: "Registrations and filings" },
-  { tone: "bg-orange-50 text-orange-600", icon: Clock, value: "1–2 days", label: "For most filings" },
-  { tone: "bg-emerald-50 text-emerald-600", icon: CheckCircle2, value: "₹0", label: "Hidden charges" },
-  { tone: "bg-violet-50 text-violet-600", icon: Laptop, value: "100%", label: "Online, on WhatsApp" },
+  { tone: "from-blue-600 to-sky-500", icon: IndianRupee, value: "16", label: "Registrations and filings" },
+  { tone: "from-orange-600 to-amber-500", icon: Clock, value: "1–2 days", label: "For most filings" },
+  { tone: "from-emerald-600 to-teal-500", icon: CheckCircle2, value: "₹0", label: "Hidden charges" },
+  { tone: "from-violet-600 to-fuchsia-500", icon: Laptop, value: "100%", label: "Online, on WhatsApp" },
 ];
 
 const regFaqs = [
@@ -27,11 +27,15 @@ const regFaqs = [
 export default function RegistrationsPage() {
   return (
     <>
-      <PageHero
-        eyebrow="Business desk · NEW"
-        title={<>GST, company registration and tax filing, <span className="text-gradient">from just ₹500</span></>}
-        sub="The same team that manages your seller accounts now handles your registrations too. Fixed fees, 100% online, and most filings done in 1–2 days."
-      >
+      <section className="px-3 pt-3 sm:px-6 sm:pt-6">
+        <div className="relative mx-auto max-w-7xl overflow-clip rounded-[32px] bg-gradient-to-br from-navy via-brand to-violet-700 pt-14 pb-20 text-white sm:rounded-[48px]">
+          <div className="pointer-events-none absolute -right-24 -top-24 h-80 w-80 rounded-full bg-fuchsia-400/40 blur-3xl" />
+          <div className="pointer-events-none absolute -bottom-32 left-10 h-72 w-72 rounded-full bg-accent/35 blur-3xl" />
+          <div className="pointer-events-none absolute -right-10 bottom-10 h-52 w-52 rounded-full border-[30px] border-white/10" />
+          <div className="container-x relative">
+            <span className="inline-block rounded-full bg-accent px-3 py-1.5 text-xs font-extrabold tracking-wider text-navy uppercase">Business desk · NEW</span>
+            <h1 className="mt-5 max-w-3xl text-4xl font-extrabold tracking-tight sm:text-5xl">GST, company registration and tax filing, <span className="text-accent">from just ₹500</span></h1>
+            <p className="mt-5 max-w-2xl text-lg text-blue-100">The same team that manages your seller accounts now handles your registrations too. Fixed fees, 100% online, and most filings done in 1–2 days.</p>
         <div className="mt-8 flex flex-wrap gap-3">
           <a href="#price-list" className="btn btn-accent">View price list</a>
           <a href={waLink("Hi, I need help with GST / registration.")} target="_blank" rel="noopener" className="btn btn-wa"><WhatsAppIcon /> WhatsApp us</a>
@@ -41,36 +45,42 @@ export default function RegistrationsPage() {
           <span className="flex items-center gap-1.5"><CheckCircle2 className="h-4 w-4 text-accent" /> No office visit</span>
           <span className="flex items-center gap-1.5"><MapPin className="h-4 w-4 text-accent" /> Pan-India service</span>
         </div>
-      </PageHero>
+          </div>
+        </div>
+      </section>
 
       <section className="container-x -mt-10 relative z-10">
         <div className="grid grid-cols-2 gap-4 lg:grid-cols-4">
           {highlights.map((h, i) => (
             <Reveal key={h.label} delay={i * 0.06}>
-              <div className="card h-full p-6 text-center shadow-lg">
-                <span className={`mx-auto grid h-12 w-12 place-items-center rounded-full ${h.tone}`}><h.icon className="h-6 w-6" /></span>
-                <p className="mt-2 text-3xl font-extrabold text-navy">{h.value}</p>
-                <p className="text-sm text-muted">{h.label}</p>
+              <div className={`h-full rounded-[28px] bg-gradient-to-br p-6 text-center text-white shadow-xl ${h.tone}`}>
+                <span className="mx-auto grid h-12 w-12 place-items-center icon-tile rounded-full bg-white text-navy"><h.icon className="h-6 w-6" /></span>
+                <p className="mt-2 text-3xl font-extrabold">{h.value}</p>
+                <p className="text-sm font-semibold">{h.label}</p>
               </div>
             </Reveal>
           ))}
         </div>
       </section>
 
-      <section id="price-list" className="scroll-mt-32 bg-gradient-to-b from-white via-brand-soft/50 to-white py-20">
+      <section id="price-list" className="scroll-mt-24 px-3 py-12 sm:px-6">
+        <div className="mx-auto max-w-7xl overflow-clip rounded-[32px] border border-blue-200 bg-gradient-to-br from-orange-100/70 via-blue-50 to-violet-100/80 py-14 sm:rounded-[48px]">
         <div className="container-x">
           <SectionHeading eyebrow="Price list 2026" title="Pick a service. Pay one fixed fee." sub="Every price below is our final service fee. Tap Enquire to get the document list on WhatsApp." />
           <RegistrationGrid />
         </div>
+        </div>
       </section>
 
-      <section className="bg-paper py-20">
+      <section className="px-3 sm:px-6">
+        <div className="mx-auto max-w-7xl rounded-[32px] border border-violet-200 bg-gradient-to-br from-violet-100/80 via-white to-blue-100/80 py-14 sm:rounded-[48px]">
         <div className="container-x grid gap-12 lg:grid-cols-2 lg:items-start">
           <div>
             <SectionHeading center={false} eyebrow="FAQ" title="Registration questions" />
             <Faq items={regFaqs} columns={1} />
           </div>
           <LeadForm title="Get a free callback" compact />
+        </div>
         </div>
       </section>
 

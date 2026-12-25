@@ -109,7 +109,7 @@ export default async function CityPage({ params }: PageProps<"/[slug]">) {
             { icon: Store, label: "We manage", value: marketplaces.map((m) => m.name).join(", "), tone: tones[2] },
           ].map((f) => (
             <div key={f.label} className="card flex items-center gap-4 p-5 shadow-lg">
-              <span className={`grid h-12 w-12 shrink-0 place-items-center rounded-full ${f.tone.chip}`}><f.icon className="h-6 w-6" /></span>
+              <span className={`grid h-12 w-12 shrink-0 place-items-center icon-tile rounded-full ${f.tone.chip}`}><f.icon className="h-6 w-6" /></span>
               <div>
                 <dt className="text-xs font-bold tracking-wider text-muted uppercase">{f.label}</dt>
                 <dd className="font-extrabold text-navy">
@@ -160,7 +160,7 @@ export default async function CityPage({ params }: PageProps<"/[slug]">) {
           </div>
           <ul className="grid gap-3">
             {checks.map((x, i) => (
-              <li key={x} className="card flex items-center gap-3 p-4 font-semibold text-ink"><span className={`grid h-9 w-9 shrink-0 place-items-center rounded-lg ${tones[i % 4].chip}`}><ClipboardCheck className="h-5 w-5" /></span>{x}</li>
+              <li key={x} className="card flex items-center gap-3 p-4 font-semibold text-ink"><span className={`grid h-9 w-9 shrink-0 place-items-center icon-tile rounded-lg ${tones[i % 4].chip}`}><ClipboardCheck className="h-5 w-5" /></span>{x}</li>
             ))}
           </ul>
         </div>

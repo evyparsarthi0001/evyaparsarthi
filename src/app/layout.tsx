@@ -46,6 +46,7 @@ const orgJsonLd = {
   "@type": "ProfessionalService",
   name: site.name,
   url: site.url,
+  logo: `${site.url}/brand/logo-mark.png`,
   description: "Account management for Amazon, Flipkart, Myntra and Meesho sellers, plus GST, registrations and tax filing.",
   areaServed: { "@type": "Country", name: "India" },
   priceRange: "₹500 - ₹9,500",

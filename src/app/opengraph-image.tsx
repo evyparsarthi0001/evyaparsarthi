@@ -1,10 +1,13 @@
+import { readFile } from "node:fs/promises";
+import { join } from "node:path";
 import { ImageResponse } from "next/og";
 
 export const alt = "E Vyapar Sarthi: Amazon, Flipkart, Myntra and Meesho account management";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
-export default function OpengraphImage() {
+export default async function OpengraphImage() {
+  const logo = `data:image/png;base64,${await readFile(join(process.cwd(), "public/brand/logo-mark.png"), "base64")}`;
   return new ImageResponse(
     (
       <div
@@ -20,7 +23,9 @@ export default function OpengraphImage() {
         }}
       >
         <div style={{ display: "flex", alignItems: "center", gap: 20 }}>
-          <div style={{ width: 72, height: 72, borderRadius: 18, background: "#ffc300", display: "flex", alignItems: "center", justifyContent: "center", color: "#0a2647", fontSize: 40, fontWeight: 800 }}>S</div>
+          <div style={{ width: 104, height: 104, borderRadius: 26, background: "#ffffff", display: "flex", alignItems: "center", justifyContent: "center" }}>
+            <img src={logo} alt="" width={88} height={88} />
+          </div>
           <div style={{ fontSize: 40, fontWeight: 800 }}>E Vyapar Sarthi</div>
         </div>
         <div style={{ marginTop: 48, fontSize: 68, fontWeight: 800, lineHeight: 1.1, display: "flex", flexWrap: "wrap" }}>

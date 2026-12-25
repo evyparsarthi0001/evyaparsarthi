@@ -11,15 +11,12 @@ export const icons: Record<string, LucideIcon> = {
 export function Logo({ light = false }: { light?: boolean }) {
   return (
     <Link href="/" className="flex shrink-0 items-center gap-2.5 whitespace-nowrap" aria-label="E Vyapar Sarthi home">
-      <svg viewBox="0 0 40 40" className="h-10 w-10 shrink-0" aria-hidden="true">
-        <rect width="40" height="40" rx="11" fill="#1a56db" />
-        <circle cx="20" cy="20" r="10" fill="none" stroke="#fff" strokeWidth="2.8" />
-        <circle cx="20" cy="20" r="2.6" fill="#f5b301" />
-        <path d="M20 8v24M8 20h24M11.5 11.5l17 17M28.5 11.5l-17 17" stroke="#fff" strokeWidth="1.6" />
-      </svg>
+      {/* made by brand/make-logo.mjs; a plain img because next/image adds nothing for an SVG */}
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img src="/brand/logo-mark.svg" alt="" width={48} height={48} className="h-12 w-12 shrink-0" />
       <span className="leading-tight">
         <span className={`block text-[19px] font-extrabold tracking-tight ${light ? "text-white" : "text-navy"}`}>
-          E Vyapar <span className="text-accent">Sarthi</span>
+          E Vyapar <span className={light ? "text-accent" : "text-[#5A2BE8]"}>Sarthi</span>
         </span>
         <span className={`block font-hindi text-[11px] font-semibold ${light ? "text-blue-200" : "text-muted"}`}>
           आपके ऑनलाइन व्यापार का सारथी

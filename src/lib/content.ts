@@ -170,7 +170,7 @@ export function cityFaqs(city: string) {
   return [
     { q: `Do you work with sellers in ${city}?`, a: `Yes. We work online with sellers in ${city} and across India, over WhatsApp, phone and video calls. You don't need to visit an office.` },
     { q: `Which marketplaces do you manage for ${city} sellers?`, a: "Amazon, Flipkart, Myntra and Meesho. We focus on these four so our team knows each one in depth." },
-    { q: "How much does account management cost?", a: "Account setup, listing up to 150 SKUs and basic support are free. The Growth package (ad optimisation and a monthly report) is ₹2,999 for 1 month, ₹5,499 for 2 months or ₹7,499 for 3 months. An Amazon Brand Store with A+ content for up to 200 SKUs is ₹5,000, one time." },
+    { q: "How much does account management cost?", a: "Account setup and listing up to 30 SKUs are free, with basic support for up to 1 month. The Growth package (ad optimisation and a monthly report) is ₹2,999 for 1 month, ₹5,499 for 2 months or ₹7,499 for 3 months. An Amazon Brand Store with A+ content for up to 200 SKUs is ₹5,000, one time." },
     { q: "Can you help me register GST and my business?", a: "Yes. Our business desk handles GST registration (₹1,000), returns, ITR, MSME, trademark, company registration and more, all online." },
     { q: "Do you offer a free audit?", a: "Yes. Send your details and we'll review your listings, ads and operations and tell you what to fix first." },
   ];

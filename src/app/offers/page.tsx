@@ -46,7 +46,7 @@ export default function OffersPage() {
 
       <section className="py-20">
         <div className="container-x">
-          <SectionHeading eyebrow="Marketplace launch" title="Pick your marketplace" sub="Account setup, launch and listing for up to 150 SKUs are free. Documents and approvals from you are needed to start." />
+          <SectionHeading eyebrow="Marketplace launch" title="Pick your marketplace" sub="Account setup, launch and listing for up to 30 SKUs are free. Documents and approvals from you are needed to start." />
           <div className="grid gap-6 md:grid-cols-2">
             {launch.map((o, i) => {
               const m = marketplaces.find((x) => x.slug === o.slug)!;

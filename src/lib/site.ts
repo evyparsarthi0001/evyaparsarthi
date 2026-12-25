@@ -19,7 +19,7 @@ export const site = {
     instagram: "https://www.instagram.com/evyaparsarthi",
     facebook: "https://www.facebook.com/share/1JEUwHxfRJ/",
     youtube: "", // add when you have a channel
-    whatsappChannel: "#", // [PLACEHOLDER]
+    whatsappChannel: "https://whatsapp.com/channel/0029VbEc5bHEFeXtcdd6JE45",
   },
 };
 

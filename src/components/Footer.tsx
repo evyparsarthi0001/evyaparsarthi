@@ -41,8 +41,27 @@ function Column({ title, links }: { title: string; links: string[][] }) {
   );
 }
 
+function InstagramIcon() {
+  return (
+    <svg viewBox="0 0 24 24" className="h-4 w-4" aria-hidden="true" fill="none" stroke="#d6249f" strokeWidth="2">
+      <rect x="3" y="3" width="18" height="18" rx="5" />
+      <circle cx="12" cy="12" r="4" />
+      <circle cx="17.3" cy="6.7" r="1.3" fill="#d6249f" stroke="none" />
+    </svg>
+  );
+}
+
+function FacebookIcon() {
+  return (
+    <svg viewBox="0 0 24 24" className="h-4 w-4" aria-hidden="true">
+      <circle cx="12" cy="12" r="11" fill="#1877f2" />
+      <path fill="#fff" d="M13.4 23v-8h2.7l.5-3.3h-3.2V9.6c0-.9.4-1.7 1.8-1.7h1.5V5.1s-1.3-.2-2.5-.2c-2.6 0-4.1 1.5-4.1 4.3v2.5H7.4V15h2.7v8z" />
+    </svg>
+  );
+}
+
 export function Footer() {
-  const social = "rounded-full border px-4 py-1.5 text-sm font-bold transition hover:-translate-y-0.5 hover:shadow-md";
+  const social = "inline-flex items-center gap-2 rounded-full border px-4 py-1.5 text-sm font-bold transition hover:-translate-y-0.5 hover:shadow-md";
   return (
     <footer className="relative overflow-clip rounded-t-[32px] border-t border-orange-200 bg-gradient-to-br from-orange-100/80 via-blue-50 to-blue-100 sm:rounded-t-[48px]">
       <div className="h-1.5 bg-gradient-to-r from-accent via-orange-300 to-brand" />
@@ -72,8 +91,9 @@ export function Footer() {
             Your growth partner for Amazon, Flipkart, Myntra and Meesho, plus GST, registrations and tax filing for online sellers.
           </p>
           <div className="mt-5 flex flex-wrap gap-3">
-            <a href={site.social.instagram} target="_blank" rel="noopener" className={`${social} border-pink-200 bg-pink-50 text-pink-700`}>Instagram</a>
-            <a href={site.social.facebook} target="_blank" rel="noopener" className={`${social} border-blue-200 bg-blue-50 text-blue-700`}>Facebook</a>
+            <a href={site.social.instagram} target="_blank" rel="noopener" className={`${social} border-pink-200 bg-pink-50 text-pink-700`}><InstagramIcon /> Instagram</a>
+            <a href={site.social.facebook} target="_blank" rel="noopener" className={`${social} border-blue-200 bg-blue-50 text-blue-700`}><FacebookIcon /> Facebook</a>
+            <a href={site.social.whatsappChannel} target="_blank" rel="noopener" className={`${social} border-emerald-200 bg-emerald-50 text-emerald-800`}><WhatsAppIcon className="h-4 w-4 text-[#128c43]" /> WhatsApp channel</a>
             {site.social.youtube && <a href={site.social.youtube} target="_blank" rel="noopener" className={`${social} border-red-200 bg-red-50 text-red-700`}>YouTube</a>}
           </div>
         </div>

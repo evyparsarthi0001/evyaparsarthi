@@ -3,6 +3,7 @@ import { ArrowUp, ChevronRight, Mail, MapPin, Phone } from "lucide-react";
 import { marketplaces, site, waLink } from "@/lib/site";
 import { MarketLogo } from "./MarketLogo";
 import { Logo, WhatsAppIcon } from "./ui";
+import { Year } from "@/components/Year";
 
 const quickLinks = [
   ["/", "Home"],
@@ -126,7 +127,7 @@ export function Footer() {
       <div className="relative border-t border-navy/10 bg-blue-100/80">
         <div className="container-x pt-6 pb-24 text-xs text-ink">
           <div className="flex flex-col gap-3 border-b border-navy/10 pb-4 sm:flex-row sm:items-center sm:justify-between">
-            <p className="font-semibold">© 2026 {site.name}. All rights reserved.</p>
+            <p className="font-semibold">© <Year /> {site.name}. All rights reserved.</p>
             <p className="flex flex-wrap items-center gap-x-5 gap-y-2 font-semibold">
               <Link href="/privacy-policy" className="hover:text-brand">Privacy policy</Link>
               <Link href="/terms-and-conditions" className="hover:text-brand">Terms and conditions</Link>

@@ -42,7 +42,7 @@ export function WhatsAppIcon({ className = "h-5 w-5" }: { className?: string }) 
 
 export function SectionHeading({
   eyebrow, title, sub, center = true, light = false,
-}: { eyebrow?: string; title: React.ReactNode; sub?: string; center?: boolean; light?: boolean }) {
+}: { eyebrow?: React.ReactNode; title: React.ReactNode; sub?: string; center?: boolean; light?: boolean }) {
   return (
     <div className={`mb-12 ${center ? "mx-auto max-w-2xl text-center" : "max-w-2xl"}`}>
       {eyebrow && <span className="eyebrow mb-4">{eyebrow}</span>}

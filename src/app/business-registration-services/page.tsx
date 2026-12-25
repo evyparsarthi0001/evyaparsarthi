@@ -4,6 +4,7 @@ import { Faq, LeadForm, RegistrationGrid, Reveal } from "@/components/interactiv
 import { CtaBanner } from "@/components/sections";
 import { SectionHeading, WhatsAppIcon } from "@/components/ui";
 import { waLink } from "@/lib/site";
+import { Year } from "@/components/Year";
 
 export const metadata: Metadata = {
   title: "GST, Company Registration and Tax Filing from ₹500",
@@ -66,7 +67,7 @@ export default function RegistrationsPage() {
       <section id="price-list" className="scroll-mt-24 px-3 py-12 sm:px-6">
         <div className="mx-auto max-w-7xl overflow-clip rounded-[32px] border border-blue-200 bg-gradient-to-br from-orange-100/70 via-blue-50 to-violet-100/80 py-14 sm:rounded-[48px]">
         <div className="container-x">
-          <SectionHeading eyebrow="Price list 2026" title="Pick a service. Pay one fixed fee." sub="Every price below is our final service fee. Tap Enquire to get the document list on WhatsApp." />
+          <SectionHeading eyebrow={<>Price list <Year /></>} title="Pick a service. Pay one fixed fee." sub="Every price below is our final service fee. Tap Enquire to get the document list on WhatsApp." />
           <RegistrationGrid />
         </div>
         </div>

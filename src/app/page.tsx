@@ -1,7 +1,8 @@
+import type { Metadata } from "next";
 import { MarketLogo } from "@/components/MarketLogo";
 import Link from "next/link";
 import { ArrowRight, BarChart3, CheckCircle2, Compass, Handshake, Search, Target, UserCheck, Users } from "lucide-react";
-import { faqs, marketplaces, waLink } from "@/lib/site";
+import { faqs, marketplaces, site, waLink } from "@/lib/site";
 import { posts } from "@/lib/blog";
 import { PostCard } from "@/components/BlogList";
 import { Faq, LeadForm, PromoSlider, Reveal } from "@/components/interactive";
@@ -23,6 +24,15 @@ const pillars = [
   { icon: UserCheck, title: "Dedicated account manager", text: "One expert who knows your business and gives you consistent, personal support." },
   { icon: Handshake, title: "Clear, data-led decisions", text: "Regular reports and a plan built on real marketplace data, not guesswork." },
 ];
+
+// The title and text people see when the home page link is shared
+const shareTitle = "E Vyapar Sarthi: Grow Your Online Sales";
+const shareText = "We manage your Amazon, Flipkart, Myntra and Meesho seller account: listings, ads, orders and reports. Start with a free account audit.";
+
+export const metadata: Metadata = {
+  openGraph: { title: shareTitle, description: shareText, url: "/", siteName: site.name, locale: "en_IN", type: "website" },
+  twitter: { card: "summary_large_image", title: shareTitle, description: shareText },
+};
 
 export default function Home() {
   const faqJsonLd = {

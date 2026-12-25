@@ -6,7 +6,7 @@
 export const site = {
   name: "E Vyapar Sarthi",
   tagline: "आपके ऑनलाइन व्यापार का सारथी",
-  url: "https://www.evyaparsarthi.com", // [PLACEHOLDER] your domain
+  url: "https://evyaparsarthi.vercel.app", // change this when you buy your own domain
   // WhatsApp: country code + number, digits only
   whatsapp: "918986943353",
   phoneDisplay: "+91 89869 43353",

@@ -13,7 +13,7 @@ Last reviewed after the contact details, founders, refund policy and learning hu
 - [x] No claims about registration, GST number, awards or "partner" status
 - [x] Reviews hidden until you have real ones
 - [x] Refund policy: option B on the terms page
-- [ ] **Domain:** buy it, then set `site.url` in `src/lib/site.ts`. The sitemap, robots file, canonical links and social cards use it.
+- [ ] **Domain:** buy it, then set `site.url` in `src/lib/site.ts` (now the free `evyaparsarthi.vercel.app` address). The sitemap, robots file, canonical links and social cards use it.
 - [ ] **Domain email:** replace the Gmail address in `site.email` and in `src/app/layout.tsx` (`orgJsonLd`).
 - [ ] **YouTube** link in `site.social.youtube`, when you have a channel (the button stays hidden until then).
 - [ ] **Real stats:** when you have real numbers (sellers served, listings created), replace the 4 items in `stats` in `src/lib/site.ts`.
